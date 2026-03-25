@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocSearch - Elite Healthcare</title>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo" id="navHome">
+                <i class="fa-solid fa-notes-medical"></i> Doc<span>Search</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#" class="active" id="linkSearch">Search Doctors</a></li>
+                <li id="navMyAppointments" class="hidden"><a href="#" id="linkMyAppointments">My Appointments</a></li>
+            </ul>
+            <div class="auth-box">
+                <button class="btn-login" id="navLoginBtn">Sign In</button>
+                <div id="userProfile" class="hidden user-profile">
+                    <span id="userNameDisplay">Hi, User</span>
+                    <button class="btn-outline-small" id="navLogoutBtn">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- App Views -->
+    <div id="viewSearch">
+        <!-- Hero Section -->
+        <header class="hero">
+            <div class="hero-bg"></div>
+            <div class="container hero-content">
+                <div class="badge">Trusted by 10,000+ Patients</div>
+                <h1>Find your <span>specialist</span> and book instantly.</h1>
+                <p>Skip the waiting room. Access top-rated doctors, view real-time schedules, and manage your health seamlessly.</p>
+                
+                <div class="search-box">
+                    <div class="search-input-wrapper">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="searchInput" placeholder="Search by name or specialty (e.g. Neurologist)">
+                    </div>
+                    <button id="searchBtn" class="btn-primary">Search</button>
+                </div>
+                
+                <div class="quick-filters" id="quickFilters">
+                    <button class="filter-chip" data-specialty="Cardiologist">Cardiology</button>
+                    <button class="filter-chip" data-specialty="Neurologist">Neurology</button>
+                    <button class="filter-chip" data-specialty="Orthopedist">Orthopedics</button>
+                    <button class="filter-chip" data-specialty="Pediatrician">Pediatrics</button>
+                    <button class="filter-chip" data-specialty="Dermatologist">Dermatology</button>
+                    <button class="filter-chip active" data-specialty="">All</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Results Section -->
+        <main class="results-section container">
+            <div class="results-header">
+                <h2 id="resultsTitle">Available Doctors</h2>
+                <p id="resultsCount">Loading...</p>
+            </div>
+            
+            <div id="loadingIndicator" class="loader-container">
+                <div class="loader"></div>
+            </div>
+
+            <div class="doctors-grid" id="doctorsGrid">
+                <!-- Autopopulated via JS -->
+            </div>
+
+            <div id="noResults" class="no-results hidden">
+                <i class="fa-regular fa-folder-open"></i>
+                <h3>No doctors found</h3>
+                <p>Try adjusting your search criteria to find who you're looking for.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- My Appointments View (Hidden by default) -->
+    <div id="viewAppointments" class="hidden container results-section">
+        <div class="results-header">
+            <h2>My Dashboard</h2>
+            <p>Your upcoming and past appointments.</p>
+        </div>
+        <div class="appointments-grid" id="appointmentsGrid">
+            <!-- Autopopulated via JS -->
+        </div>
+        <div id="noAppointments" class="no-results hidden">
+            <i class="fa-regular fa-calendar-xmark"></i>
+            <h3>No Appointments Yet</h3>
+            <p>You haven't booked any doctors. Go to the search page to book an appointment.</p>
+        </div>
+    </div>
+
+    <!-- Modals -->
+
+    <!-- Auth Modal -->
+    <div class="modal-overlay hidden" id="authModal">
+        <div class="modal-content auth-card">
+            <button class="close-modal" id="closeAuthModal"><i class="fa-solid fa-xmark"></i></button>
+            
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tabLogin">Log In</button>
+                <button class="auth-tab" id="tabSignup">Sign Up</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form">
+                <div class="input-group">
+                    <input type="email" id="loginEmail" required>
+                    <label>Email Address</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="loginPassword" required>
+                    <label>Password</label>
+                </div>
+                <button type="submit" class="btn-primary w-100 mt-2">Sign In</button>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signupForm" class="auth-form hidden">
+                <div class="input-group">
+                    <input type="text" id="signupName" required>
+                    <label>Full Name</label>
+                </div>
+                <div class="input-group">
+                    <input type="email" id="signupEmail" required>
+                    <label>Email Address</label>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="signupPassword" required>
+                    <label>Password</label>
+                </div>
+                <button type="submit" class="btn-primary w-100 mt-2">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal-overlay hidden" id="bookingModal">
+        <div class="modal-content booking-card">
+            <button class="close-modal" id="closeBookingModal"><i class="fa-solid fa-xmark"></i></button>
+            <h3>Book Appointment</h3>
+            <div class="doctor-preview" id="bookingDoctorPreview">
+                <!-- Injected via JS -->
+            </div>
+            
+            <form id="bookingForm" class="booking-form">
+                <input type="hidden" id="bookingDoctorId">
+                <div class="input-group">
+                    <input type="date" id="bookingDate" required>
+                    <!-- label>Date</label> -->
+                </div>
+                <div class="input-group">
+                    <input type="time" id="bookingTime" required>
+                    <!-- label>Time</label> -->
+                </div>
+                <button type="submit" class="btn-primary w-100 mt-2">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <i class="fa-solid fa-notes-medical"></i> DocSearch
+                </a>
+            </div>
+            <div class="footer-links">
+                <p>&copy; 2026 DocSearch App. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
