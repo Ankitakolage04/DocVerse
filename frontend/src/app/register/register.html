@@ -1,0 +1,22 @@
+<main class="auth-section">
+    <div class="auth-box">
+        <h2>Create an Account</h2>
+        <p>Join DocSearch to book your care</p>
+        <form (ngSubmit)="onRegister()">
+            <div class="input-group">
+                <i class="fas fa-user"></i>
+                <input type="text" [(ngModel)]="name" name="name" placeholder="Full Name" required>
+            </div>
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" [(ngModel)]="email" name="email" placeholder="Email Address" required>
+            </div>
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" [(ngModel)]="password" name="password" placeholder="Create Password" required>
+            </div>
+            <button type="submit" class="auth-btn">Sign Up</button>
+        </form>
+        <p class="auth-switch">Already have an account? <a routerLink="/login">Log In</a></p>
+    </div>
+</main>

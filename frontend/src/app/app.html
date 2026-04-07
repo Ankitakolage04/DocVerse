@@ -1,0 +1,20 @@
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">
+        <i class="fas fa-heartbeat"></i>
+        <span>DocSearch</span>
+    </div>
+    <div class="nav-links">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Find Doctors</a>
+        
+        @if (!api.isLoggedIn()) {
+            <a routerLink="/login" routerLinkActive="active" class="login-btn">Log In</a>
+        } @else {
+            <a routerLink="/appointments" routerLinkActive="active">My Appointments</a>
+            <span class="user-greeting">Hi, {{ api.getUserName() }}</span>
+            <a href="javascript:void(0)" (click)="logout()" class="login-btn" style="background:#e74c3c; color:white;">Logout</a>
+        }
+    </div>
+</nav>
+
+<router-outlet></router-outlet>

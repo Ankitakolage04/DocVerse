@@ -1,0 +1,38 @@
+<header class="hero">
+    <h1>Find the Right Doctor <br> Book the Right Care</h1>
+    <p>Search over 1,000+ top-rated doctors across the country.</p>
+    
+    <div class="search-container">
+        <input type="text" [(ngModel)]="searchQuery" (keyup.enter)="onSearch()" placeholder="Search by name or specialty...">
+        <button (click)="onSearch()"><i class="fas fa-search"></i> Search</button>
+    </div>
+</header>
+
+<main class="results-section container">
+    <h2>Available Doctors</h2>
+    <div class="doctors-grid">
+        @for (doctor of doctors; track doctor.id) {
+            <div class="doctor-card">
+                <div class="doctor-info">
+                    <img [src]="'https://ui-avatars.com/api/?name=' + doctor.name + '&background=random'" alt="Doctor Avatar" class="doctor-img">
+                    <div class="details">
+                        <h3>{{ doctor.name }}</h3>
+                        <p class="specialty"><i class="fas fa-stethoscope"></i> {{ doctor.specialty }}</p>
+                        <p class="experience"><i class="fas fa-clock"></i> {{ doctor.experienceYears }} Years Exp.</p>
+                        <p class="hospital"><i class="fas fa-hospital"></i> {{ doctor.hospital }}</p>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    @if (api.isLoggedIn()) {
+                        <button (click)="bookAppointment(doctor.id)" class="book-btn">Book Appointment</button>
+                    } @else {
+                        <button routerLink="/login" class="book-btn" style="background:#6c757d">Login to Book</button>
+                    }
+                </div>
+            </div>
+        }
+        @if (doctors.length === 0) {
+            <div style="text-align:center;width:100%"><p>No doctors found.</p></div>
+        }
+    </div>
+</main>

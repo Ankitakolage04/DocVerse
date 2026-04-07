@@ -1,0 +1,18 @@
+<main class="auth-section">
+    <div class="auth-box">
+        <h2>Welcome Back</h2>
+        <p>Log in to access your appointments</p>
+        <form (ngSubmit)="onLogin()">
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" [(ngModel)]="email" name="email" placeholder="Email Address" required>
+            </div>
+            <div class="input-group">
+                <i class="fas fa-lock"></i>
+                <input type="password" [(ngModel)]="password" name="password" placeholder="Password" required>
+            </div>
+            <button type="submit" class="auth-btn">Log In</button>
+        </form>
+        <p class="auth-switch">Don't have an account? <a routerLink="/register">Sign Up</a></p>
+    </div>
+</main>
